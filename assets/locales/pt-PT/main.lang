@@ -1,0 +1,107 @@
+@[help.about]
+Automatiza a configuração, atualização e remoção de projetos Git
+
+@[group.build_script_found]
+Encontrado build.sh. A executar...
+
+@[error.build_script_failed]
+O script de build falhou.
+
+@[group.run_script_found]
+Encontrado run.sh. A ligar à pasta de binários...
+
+@[warn.no_run_sh]
+Nenhum run.sh encontrado. A criação do executável foi ignorada.
+
+@[group.build_ps1_found]
+Encontrado build.ps1. A executar via PowerShell...
+
+@[group.run_ps1_found]
+Encontrado run.ps1. A ligar à pasta de binários...
+
+@[warn.no_run_ps1]
+Nenhum run.ps1 encontrado. A criação do executável foi ignorada.
+
+@[status.cleanup_starting]
+A limpar ficheiros para '{repo_name}'...
+
+@[status.project_removed]
+Pasta do projeto removida.
+
+@[warn.failed_to_remove_dir]
+Não foi possível remover a pasta do projeto. Verifique as permissões.
+
+@[status.removal_initiating]
+A iniciar a remoção para '{repo_name}'...
+
+@[warn.permanent_deletion_warning]
+AVISO: isto vai apagar de vez os ficheiros do projeto e a ligação do executável.
+
+@[question.are_you_sure]
+Tem a certeza? (escreva 'yes' para confirmar):
+
+@[status.removal_cancelled]
+Remoção cancelada.
+
+@[status.removal_completed]
+Remoção concluída.
+
+@[error.project_dir_missing]
+A pasta do projeto não existe.
+
+@[error.not_git_repository]
+Não é um repositório Git.
+
+@[status.checking_for_changes]
+A verificar alterações locais...
+
+@[status.stashing_changes]
+A guardar alterações locais...
+
+@[status.pulling_changes]
+A obter as últimas alterações...
+
+@[error.git_pull_failed]
+O git pull falhou.
+
+@[status.popping_stashed_changes]
+A restaurar as alterações guardadas...
+
+@[status.update_completed]
+Atualização concluída.
+
+@[error.base_dir_creation_failed]
+Não foi possível criar a pasta base.
+
+@[error.bin_dir_creation_failed]
+Não foi possível criar a pasta bin.
+
+@[warn.repo_already_exists]
+O repositório já existe. A clonagem foi ignorada.
+
+@[status.cloning_repo]
+A clonar '{github_url}'...
+
+@[error.clone_failed]
+Não foi possível clonar o repositório.
+
+@[status.setup_completed]
+Configuração do projeto concluída com sucesso!
+
+@[label.managed_projects]
+Projetos geridos:
+
+@[status.no_projects_found]
+Nenhum projeto encontrado.
+
+@[status.total_projects_found]
+Total de projetos encontrados: {count}
+
+@[status.reinstalling]
+A reinstalar '{repo}'...
+
+@[question.reinstall_proceed]
+Isto vai apagar as alterações locais. Continuar? (yes):
+
+@[error.invalid_arguments]
+Argumentos inválidos. Use --help para ver o uso.
