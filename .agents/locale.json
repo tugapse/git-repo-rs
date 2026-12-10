@@ -59,5 +59,19 @@
   ],
   "language_notes": {
     "pt-PT": "European Portuguese: ficheiro, pasta (never diretório), ecrã, utilizador, escrever (never digitar), guardar, apagar, repositório, 'Não foi possível ...' for failures; no gerund (a clonar, not clonando); no 'você'."
+  },
+  "avoid": {
+    "pt-PT": {
+      "padrão|padrões": "'predefinição'/'predefinido' (or rephrase)",
+      "diretório|diretórios": "'pasta'",
+      "arquivo|arquivos": "'ficheiro'",
+      "tela": "'ecrã'",
+      "usuário|usuários": "'utilizador'",
+      "salvar|salvo": "'guardar'/'guardado'",
+      "deletar|deletado": "'apagar'/'apagado'",
+      "você": "the imperative or an impersonal form",
+      "digite|digitar": "'escreva'/'escrever'",
+      "\\w{3,}(?<!com)ando|\\w{3,}endo|\\w{3,}indo": "'a' + infinitive (a carregar), not a gerund"
+    }
   }
 }
