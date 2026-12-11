@@ -1,0 +1,77 @@
+{
+  "profile": "git-repo",
+  "source_lang": "en-EN",
+  "languages": [
+    "pt-PT"
+  ],
+  "src": "src",
+  "ext": [
+    "rs"
+  ],
+  "exclude": [
+    "i18n.rs"
+  ],
+  "catalog": {
+    "dir": "assets/locales"
+  },
+  "state_dir": ".agents/locale",
+  "accessor": {
+    "plain": "_t(\"{key}\")",
+    "with_args": "_tf(\"{key}\", &[{args}])",
+    "arg": "(\"{name}\", ({expr}).to_string())",
+    "edges": "&format!(\"{lead}{}{trail}\", {lookup})"
+  },
+  "helper": {
+    "detect": "fn _t(",
+    "import": "mod i18n;",
+    "code": "#[allow(dead_code)]\nfn _t(key: &str) -> &'static str {\n    i18n::t(&format!(\"{namespace}.{}\", key))\n}\n\n#[allow(dead_code)]\nfn _tf(key: &str, args: &[(&str, String)]) -> String {\n    i18n::tf(&format!(\"{namespace}.{}\", key), args)\n}"
+  },
+  "rules": {
+    "extract": [
+      "Do not extract the contents of files the program writes (scripts, wrappers), program names or arguments passed to commands (git, powershell).",
+      "log_info, log_warn and log_error messages are shown to the user: extract them."
+    ],
+    "format_calls": [
+      {
+        "names": [
+          "println!",
+          "eprintln!",
+          "print!",
+          "eprint!",
+          "format!",
+          "panic!"
+        ],
+        "wrap": "\"{lead}{}{trail}\", {lookup}"
+      }
+    ]
+  },
+  "checks": {
+    "inject": "cargo check --quiet"
+  },
+  "glossary": [
+    "Git",
+    "build.sh",
+    "run.sh",
+    "build.ps1",
+    "run.ps1",
+    "PowerShell",
+    "stash"
+  ],
+  "language_notes": {
+    "pt-PT": "European Portuguese: ficheiro, pasta (never diretório), ecrã, utilizador, escrever (never digitar), guardar, apagar, repositório, 'Não foi possível ...' for failures; no gerund (a clonar, not clonando); no 'você'."
+  },
+  "avoid": {
+    "pt-PT": {
+      "padrão|padrões": "'predefinição'/'predefinido' (or rephrase)",
+      "diretório|diretórios": "'pasta'",
+      "arquivo|arquivos": "'ficheiro'",
+      "tela": "'ecrã'",
+      "usuário|usuários": "'utilizador'",
+      "salvar|salvo": "'guardar'/'guardado'",
+      "deletar|deletado": "'apagar'/'apagado'",
+      "você": "the imperative or an impersonal form",
+      "digite|digitar": "'escreva'/'escrever'",
+      "\\w{3,}(?<!com)ando|\\w{3,}endo|\\w{3,}indo": "'a' + infinitive (a carregar), not a gerund"
+    }
+  }
+}

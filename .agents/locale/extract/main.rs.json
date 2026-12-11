@@ -1,0 +1,213 @@
+{
+ "file": "main.rs",
+ "namespace": "main",
+ "sha": "ab00e94d9732a86f6621adced02140b556e1582278bffeef59718f72da244a10",
+ "strings": [
+  {
+   "key": "help.about",
+   "text": "Automates setup, update, and removal of Git projects",
+   "source": "\"Automates setup, update, and removal of Git projects\""
+  },
+  {
+   "key": "group.build_script_found",
+   "text": "Found build.sh. Executing...",
+   "source": "\"Found build.sh. Executing...\""
+  },
+  {
+   "key": "error.build_script_failed",
+   "text": "Build script failed.",
+   "source": "\"Build script failed.\""
+  },
+  {
+   "key": "group.run_script_found",
+   "text": "Found run.sh. Linking to binary folder...",
+   "source": "\"Found run.sh. Linking to binary folder...\""
+  },
+  {
+   "key": "warn.no_run_sh",
+   "text": "No run.sh found. Skipping executable creation.",
+   "source": "\"No run.sh found. Skipping executable creation.\""
+  },
+  {
+   "key": "group.build_ps1_found",
+   "text": "Found build.ps1. Executing via PowerShell...",
+   "source": "\"Found build.ps1. Executing via PowerShell...\""
+  },
+  {
+   "key": "group.run_ps1_found",
+   "text": "Found run.ps1. Linking to binary folder...",
+   "source": "\"Found run.ps1. Linking to binary folder...\""
+  },
+  {
+   "key": "warn.no_run_ps1",
+   "text": "No run.ps1 found. Skipping executable creation.",
+   "source": "\"No run.ps1 found. Skipping executable creation.\""
+  },
+  {
+   "key": "status.cleanup_starting",
+   "text": "Cleaning up files for '{repo_name}'...",
+   "source": "\"Cleaning up files for '{}'...\", repo_name",
+   "placeholders": {
+    "repo_name": "repo_name"
+   },
+   "wrap": "\"{lead}{}{trail}\", {lookup}"
+  },
+  {
+   "key": "status.project_removed",
+   "text": "Project directory removed.",
+   "source": "\"Project directory removed.\""
+  },
+  {
+   "key": "warn.failed_to_remove_dir",
+   "text": "Failed to remove project directory. Check permissions.",
+   "source": "\"Failed to remove project directory. Check permissions.\""
+  },
+  {
+   "key": "status.removal_initiating",
+   "text": "Initiating removal for '{repo_name}'...",
+   "source": "\"Initiating removal for '{}'...\", repo_name",
+   "placeholders": {
+    "repo_name": "repo_name"
+   },
+   "wrap": "\"{lead}{}{trail}\", {lookup}"
+  },
+  {
+   "key": "warn.permanent_deletion_warning",
+   "text": "WARNING: This will permanently delete the project files and executable link.",
+   "source": "\"WARNING: This will permanently delete the project files and executable link.\"",
+   "wrap": "\"{lead}{}{trail}\", {lookup}"
+  },
+  {
+   "key": "question.are_you_sure",
+   "text": "Are you sure? (type 'yes' to confirm):",
+   "source": "\"Are you sure? (type 'yes' to confirm): \"",
+   "trail": " "
+  },
+  {
+   "key": "status.removal_cancelled",
+   "text": "Removal cancelled.",
+   "source": "\"Removal cancelled.\""
+  },
+  {
+   "key": "status.removal_completed",
+   "text": "Removal completed.",
+   "source": "\"Removal completed.\""
+  },
+  {
+   "key": "error.project_dir_missing",
+   "text": "Project directory does not exist.",
+   "source": "\"Project directory does not exist.\""
+  },
+  {
+   "key": "error.not_git_repository",
+   "text": "Not a Git repository.",
+   "source": "\"Not a Git repository.\""
+  },
+  {
+   "key": "status.checking_for_changes",
+   "text": "Checking for local changes...",
+   "source": "\"Checking for local changes...\""
+  },
+  {
+   "key": "status.stashing_changes",
+   "text": "Stashing local changes...",
+   "source": "\"Stashing local changes...\""
+  },
+  {
+   "key": "status.pulling_changes",
+   "text": "Pulling latest changes...",
+   "source": "\"Pulling latest changes...\""
+  },
+  {
+   "key": "error.git_pull_failed",
+   "text": "Git pull failed.",
+   "source": "\"Git pull failed.\""
+  },
+  {
+   "key": "status.popping_stashed_changes",
+   "text": "Popping stashed changes...",
+   "source": "\"Popping stashed changes...\""
+  },
+  {
+   "key": "status.update_completed",
+   "text": "Update completed.",
+   "source": "\"Update completed.\""
+  },
+  {
+   "key": "error.base_dir_creation_failed",
+   "text": "Failed to create base directory.",
+   "source": "\"Failed to create base directory.\""
+  },
+  {
+   "key": "error.bin_dir_creation_failed",
+   "text": "Failed to create bin directory.",
+   "source": "\"Failed to create bin directory.\""
+  },
+  {
+   "key": "warn.repo_already_exists",
+   "text": "Repository already exists. Skipping clone.",
+   "source": "\"Repository already exists. Skipping clone.\""
+  },
+  {
+   "key": "status.cloning_repo",
+   "text": "Cloning '{github_url}'...",
+   "source": "\"Cloning '{}'...\", github_url",
+   "placeholders": {
+    "github_url": "github_url"
+   },
+   "wrap": "\"{lead}{}{trail}\", {lookup}"
+  },
+  {
+   "key": "error.clone_failed",
+   "text": "Failed to clone repository.",
+   "source": "\"Failed to clone repository.\""
+  },
+  {
+   "key": "status.setup_completed",
+   "text": "Project setup completed successfully!",
+   "source": "\"Project setup completed successfully!\""
+  },
+  {
+   "key": "label.managed_projects",
+   "text": "Managed Projects:",
+   "source": "\"Managed Projects:\"",
+   "wrap": "\"{lead}{}{trail}\", {lookup}"
+  },
+  {
+   "key": "status.no_projects_found",
+   "text": "No projects found.",
+   "source": "\"No projects found.\"",
+   "wrap": "\"{lead}{}{trail}\", {lookup}"
+  },
+  {
+   "key": "status.total_projects_found",
+   "text": "Total projects found: {count}",
+   "source": "\"Total projects found: {}\", count",
+   "placeholders": {
+    "count": "count"
+   },
+   "wrap": "\"{lead}{}{trail}\", {lookup}"
+  },
+  {
+   "key": "status.reinstalling",
+   "text": "Reinstalling '{repo}'...",
+   "source": "\"Reinstalling '{}'...\", repo",
+   "placeholders": {
+    "repo": "repo"
+   },
+   "wrap": "\"{lead}{}{trail}\", {lookup}"
+  },
+  {
+   "key": "question.reinstall_proceed",
+   "text": "This will delete local changes. Proceed? (yes):",
+   "source": "\"This will delete local changes. Proceed? (yes): \"",
+   "trail": " "
+  },
+  {
+   "key": "error.invalid_arguments",
+   "text": "Invalid arguments. Use --help to see usage.",
+   "source": "\"Invalid arguments. Use --help to see usage.\""
+  }
+ ],
+ "injected": true
+}

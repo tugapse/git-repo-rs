@@ -8,9 +8,20 @@ use std::process::{Command, exit};
 // Only import Unix permissions on Unix systems
 #[cfg(target_family = "unix")]
 use std::os::unix::fs::PermissionsExt;
+mod i18n;
+
+#[allow(dead_code)]
+fn _t(key: &str) -> &'static str {
+    i18n::t(&format!("main.{}", key))
+}
+
+#[allow(dead_code)]
+fn _tf(key: &str, args: &[(&str, String)]) -> String {
+    i18n::tf(&format!("main.{}", key), args)
+}
 
 #[derive(Parser, Debug)]
-#[command(author, version = "1.18.0", about = "Automates setup, update, and removal of Git projects")]
+#[command(author, version = "1.18.0", about = _t("help.about"))]
 struct Cli {
     #[arg(short, long)]
     remove: Option<String>,
@@ -81,13 +92,13 @@ fn ask_confirmation(prompt: &str) -> bool {
 fn handle_build_script(project_dir: &Path) {
     let build_script = project_dir.join("build.sh");
     if build_script.exists() {
-        log_info("Found build.sh. Executing...");
+        log_info(_t("group.build_script_found"));
         let mut perms = fs::metadata(&build_script).unwrap().permissions();
         perms.set_mode(0o755); // Make it executable
         fs::set_permissions(&build_script, perms).unwrap();
         
         if !run_command("./build.sh", &[], Some(project_dir)) {
-            log_error("Build script failed.");
+            log_error(_t("error.build_script_failed"));
         }
     }
 }
@@ -96,7 +107,7 @@ fn handle_build_script(project_dir: &Path) {
 fn create_wrapper(target_bin: &Path, project_dir: &Path) {
     let run_script = project_dir.join("run.sh");
     if run_script.exists() {
-        log_info("Found run.sh. Linking to binary folder...");
+        log_info(_t("group.run_script_found"));
         let mut perms = fs::metadata(&run_script).unwrap().permissions();
         perms.set_mode(0o755);
         fs::set_permissions(&run_script, perms).unwrap();
@@ -109,7 +120,7 @@ fn create_wrapper(target_bin: &Path, project_dir: &Path) {
         target_perms.set_mode(0o755);
         fs::set_permissions(target_bin, target_perms).unwrap();
     } else {
-        log_warn("No run.sh found. Skipping executable creation.");
+        log_warn(_t("warn.no_run_sh"));
     }
 }
 
@@ -117,10 +128,10 @@ fn create_wrapper(target_bin: &Path, project_dir: &Path) {
 fn handle_build_script(project_dir: &Path) {
     let build_script = project_dir.join("build.ps1");
     if build_script.exists() {
-        log_info("Found build.ps1. Executing via PowerShell...");
+        log_info(_t("group.build_ps1_found"));
         let script_str = build_script.to_str().unwrap();
         if !run_command("powershell", &["-ExecutionPolicy", "Bypass", "-File", script_str], Some(project_dir)) {
-            log_error("Build script failed.");
+            log_error(_t("error.build_script_failed"));
         }
     }
 }
@@ -129,7 +140,7 @@ fn handle_build_script(project_dir: &Path) {
 fn create_wrapper(target_bin: &Path, project_dir: &Path) {
     let run_script = project_dir.join("run.ps1");
     if run_script.exists() {
-        log_info("Found run.ps1. Linking to binary folder...");
+        log_info(_t("group.run_ps1_found"));
         // On Windows, the binary must be a .bat file
         let target_bat = target_bin.with_extension("bat");
         
@@ -137,7 +148,7 @@ fn create_wrapper(target_bin: &Path, project_dir: &Path) {
         let content = format!("@echo off\npowershell -ExecutionPolicy Bypass -File \"{}\" %*\n", run_script.display());
         fs::write(target_bat, content).unwrap();
     } else {
-        log_warn("No run.ps1 found. Skipping executable creation.");
+        log_warn(_t("warn.no_run_ps1"));
     }
 }
 
@@ -154,54 +165,54 @@ fn cleanup_project(repo_name: &str) {
         symlink_dest.set_extension("bat");
     }
 
-    log_info(&format!("Cleaning up files for '{}'...", repo_name));
+    log_info(&format!("{}", _tf("status.cleanup_starting", &[("repo_name", (repo_name).to_string())])));
 
     if symlink_dest.exists() {
         let _ = fs::remove_file(&symlink_dest);
     }
     if project_dir.exists() {
         if fs::remove_dir_all(&project_dir).is_ok() {
-            log_info("Project directory removed.");
+            log_info(_t("status.project_removed"));
         } else {
-            log_warn("Failed to remove project directory. Check permissions.");
+            log_warn(_t("warn.failed_to_remove_dir"));
         }
     }
 }
 
 fn remove_project(repo_name: &str) {
-    log_info(&format!("Initiating removal for '{}'...", repo_name));
-    println!("WARNING: This will permanently delete the project files and executable link.");
+    log_info(&format!("{}", _tf("status.removal_initiating", &[("repo_name", (repo_name).to_string())])));
+    println!("{}", _t("warn.permanent_deletion_warning"));
     
-    if !ask_confirmation("Are you sure? (type 'yes' to confirm): ") {
-        log_info("Removal cancelled.");
+    if !ask_confirmation(&format!("{} ", _t("question.are_you_sure"))) {
+        log_info(_t("status.removal_cancelled"));
         return;
     }
     cleanup_project(repo_name);
-    log_info("Removal completed.");
+    log_info(_t("status.removal_completed"));
 }
 
 fn update_project(repo_name: &str) {
     let (base_dir, _) = get_paths();
     let project_dir = base_dir.join(repo_name);
 
-    if !project_dir.exists() { log_error("Project directory does not exist."); }
-    if !project_dir.join(".git").exists() { log_error("Not a Git repository."); }
+    if !project_dir.exists() { log_error(_t("error.project_dir_missing")); }
+    if !project_dir.join(".git").exists() { log_error(_t("error.not_git_repository")); }
 
-    log_info("Checking for local changes...");
+    log_info(_t("status.checking_for_changes"));
     let diff_status = Command::new("git").arg("diff").arg("--quiet").current_dir(&project_dir).status().unwrap();
     let stashed = if !diff_status.success() {
-        log_info("Stashing local changes...");
+        log_info(_t("status.stashing_changes"));
         run_command("git", &["stash", "push", "-m", "Auto update stash"], Some(&project_dir))
     } else { false };
 
-    log_info("Pulling latest changes...");
-    if !run_command("git", &["pull"], Some(&project_dir)) { log_error("Git pull failed."); }
+    log_info(_t("status.pulling_changes"));
+    if !run_command("git", &["pull"], Some(&project_dir)) { log_error(_t("error.git_pull_failed")); }
 
     if stashed {
-        log_info("Popping stashed changes...");
+        log_info(_t("status.popping_stashed_changes"));
         run_command("git", &["stash", "pop"], Some(&project_dir));
     }
-    log_info("Update completed.");
+    log_info(_t("status.update_completed"));
 }
 
 fn setup_project(repo_name: &str, github_url: &str, branch: Option<String>) {
@@ -209,25 +220,25 @@ fn setup_project(repo_name: &str, github_url: &str, branch: Option<String>) {
     let project_dir = base_dir.join(repo_name);
     let target_bin = bin_dir.join(repo_name);
    
-    fs::create_dir_all(&base_dir).unwrap_or_else(|_| log_error("Failed to create base directory."));
-    fs::create_dir_all(&bin_dir).unwrap_or_else(|_| log_error("Failed to create bin directory."));
+    fs::create_dir_all(&base_dir).unwrap_or_else(|_| log_error(_t("error.base_dir_creation_failed")));
+    fs::create_dir_all(&bin_dir).unwrap_or_else(|_| log_error(_t("error.bin_dir_creation_failed")));
 
     if project_dir.exists() {
-        log_warn("Repository already exists. Skipping clone.");
+        log_warn(_t("warn.repo_already_exists"));
     } else {
-        log_info(&format!("Cloning '{}'...", github_url));
+        log_info(&format!("{}", _tf("status.cloning_repo", &[("github_url", (github_url).to_string())])));
         let mut git_args = vec!["clone"];
         if let Some(ref b) = branch { git_args.push("--branch"); git_args.push(b); }
         git_args.push(github_url);
         git_args.push(project_dir.to_str().unwrap());
-        if !run_command("git", &git_args, None) { log_error("Failed to clone repository."); }
+        if !run_command("git", &git_args, None) { log_error(_t("error.clone_failed")); }
     }
 
     // Call the OS-specific functions
     handle_build_script(&project_dir);
     create_wrapper(&target_bin, &project_dir);
     
-    log_info("Project setup completed successfully!");
+    log_info(_t("status.setup_completed"));
 }
 
 fn list_projects() {
@@ -235,7 +246,7 @@ fn list_projects() {
     if !base_dir.exists() { return; }
 
     println!("-----------------------------------------");
-    println!("Managed Projects:");
+    println!("{}", _t("label.managed_projects"));
     println!("-----------------------------------------");
 
     let mut count = 0;
@@ -251,10 +262,10 @@ fn list_projects() {
     }
     
     if count == 0 {
-        println!("No projects found.");
+        println!("{}", _t("status.no_projects_found"));
     } else {
         println!("-----------------------------------------");
-        println!("Total projects found: {}", count);
+        println!("{}", _tf("status.total_projects_found", &[("count", (count).to_string())]));
     }
 }
 
@@ -269,8 +280,8 @@ fn main() {
         list_projects();
     } else if let (Some(repo), Some(url)) = (&cli.repo_name, &cli.github_url) {
         if cli.reinstall {
-            log_info(&format!("Reinstalling '{}'...", repo));
-            if ask_confirmation("This will delete local changes. Proceed? (yes): ") {
+            log_info(&format!("{}", _tf("status.reinstalling", &[("repo", (repo).to_string())])));
+            if ask_confirmation(&format!("{} ", _t("question.reinstall_proceed"))) {
                 cleanup_project(repo);
                 setup_project(repo, url, cli.branch);
             }
@@ -278,6 +289,6 @@ fn main() {
             setup_project(repo, url, cli.branch);
         }
     } else {
-        log_error("Invalid arguments. Use --help to see usage.");
+        log_error(_t("error.invalid_arguments"));
     }
 }

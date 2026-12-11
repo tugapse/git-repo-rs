@@ -1,0 +1,107 @@
+@[help.about]
+Automates setup, update, and removal of Git projects
+
+@[group.build_script_found]
+Found build.sh. Executing...
+
+@[error.build_script_failed]
+Build script failed.
+
+@[group.run_script_found]
+Found run.sh. Linking to binary folder...
+
+@[warn.no_run_sh]
+No run.sh found. Skipping executable creation.
+
+@[group.build_ps1_found]
+Found build.ps1. Executing via PowerShell...
+
+@[group.run_ps1_found]
+Found run.ps1. Linking to binary folder...
+
+@[warn.no_run_ps1]
+No run.ps1 found. Skipping executable creation.
+
+@[status.cleanup_starting]
+Cleaning up files for '{repo_name}'...
+
+@[status.project_removed]
+Project directory removed.
+
+@[warn.failed_to_remove_dir]
+Failed to remove project directory. Check permissions.
+
+@[status.removal_initiating]
+Initiating removal for '{repo_name}'...
+
+@[warn.permanent_deletion_warning]
+WARNING: This will permanently delete the project files and executable link.
+
+@[question.are_you_sure]
+Are you sure? (type 'yes' to confirm):
+
+@[status.removal_cancelled]
+Removal cancelled.
+
+@[status.removal_completed]
+Removal completed.
+
+@[error.project_dir_missing]
+Project directory does not exist.
+
+@[error.not_git_repository]
+Not a Git repository.
+
+@[status.checking_for_changes]
+Checking for local changes...
+
+@[status.stashing_changes]
+Stashing local changes...
+
+@[status.pulling_changes]
+Pulling latest changes...
+
+@[error.git_pull_failed]
+Git pull failed.
+
+@[status.popping_stashed_changes]
+Popping stashed changes...
+
+@[status.update_completed]
+Update completed.
+
+@[error.base_dir_creation_failed]
+Failed to create base directory.
+
+@[error.bin_dir_creation_failed]
+Failed to create bin directory.
+
+@[warn.repo_already_exists]
+Repository already exists. Skipping clone.
+
+@[status.cloning_repo]
+Cloning '{github_url}'...
+
+@[error.clone_failed]
+Failed to clone repository.
+
+@[status.setup_completed]
+Project setup completed successfully!
+
+@[label.managed_projects]
+Managed Projects:
+
+@[status.no_projects_found]
+No projects found.
+
+@[status.total_projects_found]
+Total projects found: {count}
+
+@[status.reinstalling]
+Reinstalling '{repo}'...
+
+@[question.reinstall_proceed]
+This will delete local changes. Proceed? (yes):
+
+@[error.invalid_arguments]
+Invalid arguments. Use --help to see usage.
