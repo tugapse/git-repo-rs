@@ -3,7 +3,10 @@
 ## Unreleased
 
 ### Added
-- `--status` shows the local and remote versions and, for one project, the changelog of the new versions.
+- `--status` shows the local and remote versions and, for one project, the changelog of the new versions instead of the commits to pull.
+
+### Changed
+- `--status NAME` lists at most 5 commits per direction, and no longer the changed files.
 
 ## 1.19.0 - 2026-12-30
 

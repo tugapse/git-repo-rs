@@ -215,7 +215,7 @@ fn status_shows_both_directions_and_changes_nothing() {
         assert!(summary.contains(text), "{text}: {summary}");
     }
     let (_, full) = s.run(&["--status", "tool"], "");
-    assert!(full.contains("remote-1") && full.contains("7 files changed"), "{full}");
+    assert_eq!(full, summary);
     assert_eq!(s.git(&tool, &["rev-parse", "HEAD"]), head);
 }
 
@@ -236,10 +236,12 @@ fn status_shows_versions_and_new_changelog_sections() {
     assert!(summary.contains("Version: v1.0.0 -> v1.1.0") && !summary.contains("new entry"), "{summary}");
     let (_, full) = s.run(&["-s", "tool"], "");
     assert!(full.contains("    ## 1.1.0\n    - new entry\n") && !full.contains("old entry"), "{full}");
+    assert!(full.contains("Commits to pull: 1") && !full.contains("< "), "{full}");
 
     assert!(s.run(&["-u", "tool"], "").0);
     s.commit("unlisted");
-    assert!(s.run(&["-s", "tool"], "").1.contains("No changelog entries"));
+    let (_, text) = s.run(&["-s", "tool"], "");
+    assert!(text.contains("unlisted") && !text.contains("Changelog"), "{text}");
 }
 
 #[test]
