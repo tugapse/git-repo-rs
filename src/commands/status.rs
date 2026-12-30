@@ -3,7 +3,7 @@
 //! Fetches, but never touches the working tree nor the local branches.
 
 use crate::paths::Project;
-use crate::{git, i18n, scripts};
+use crate::{changelog, git, i18n, scripts};
 use std::path::Path;
 use std::thread;
 
@@ -28,6 +28,10 @@ struct Difference {
     outgoing: Vec<String>,
     /// `git diff --stat` of what a pull would bring.
     files: String,
+    /// Latest tag of the local copy and of the remote, when they differ.
+    versions: Option<(String, String)>,
+    /// Changelog sections of the releases the local copy does not have.
+    changelog: String,
 }
 
 struct Report {
@@ -85,7 +89,19 @@ fn compare(dir: &Path) -> Option<Difference> {
         incoming: commits("HEAD..@{upstream}")?,
         outgoing: commits("@{upstream}..HEAD")?,
         files: git::read(dir, &["diff", "--no-color", "--stat", "HEAD...@{upstream}"]).unwrap_or_default(),
+        versions: git::latest_tag(dir, "HEAD")
+            .zip(git::latest_tag(dir, "@{upstream}"))
+            .filter(|(local, remote)| local != remote),
+        changelog: new_changelog(dir).unwrap_or_default(),
     })
+}
+
+fn new_changelog(dir: &Path) -> Option<String> {
+    let files = git::read(dir, &["ls-tree", "--name-only", "@{upstream}"])?;
+    let file = files.lines().find(|file| changelog::is_changelog(file))?;
+    let remote = git::read(dir, &["show", &format!("@{{upstream}}:{file}")])?;
+    let local = git::read(dir, &["show", &format!("HEAD:{file}")]);
+    Some(changelog::new_sections(local.as_deref(), &remote))
 }
 
 fn print_report(report: &Report, full: bool) {
@@ -105,12 +121,18 @@ fn print_report(report: &Report, full: bool) {
             }
         }
         Some(d) => {
+            if let Some((local, remote)) = &d.versions {
+                println!("  {}", _tf("label.version", &[("local", local.clone()), ("remote", remote.clone())]));
+            }
             let limit = if full { usize::MAX } else { SUMMARY_COMMITS };
             print_commits("label.to_pull", '<', &d.incoming, limit);
             print_commits("label.to_push", '>', &d.outgoing, limit);
             if full && !d.files.is_empty() {
                 println!("  {}", _t("label.incoming_files"));
                 d.files.lines().for_each(|line| println!("    {}", line.trim()));
+            }
+            if full && !d.incoming.is_empty() {
+                print_changelog(&d.changelog);
             }
         }
     }
@@ -121,6 +143,17 @@ fn print_report(report: &Report, full: bool) {
     }
     if report.build_outdated {
         println!("  {}", _t("warn.build_outdated"));
+    }
+}
+
+fn print_changelog(changelog: &str) {
+    if changelog.is_empty() {
+        println!("  {}", _t("status.no_changelog_entries"));
+        return;
+    }
+    println!("  {}", _t("label.changelog"));
+    for line in changelog.lines() {
+        println!("{}", format!("    {line}").trim_end());
     }
 }
 

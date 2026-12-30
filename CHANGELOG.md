@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `--status` shows the local and remote versions and, for one project, the changelog of the new versions.
+
 ## 1.19.0 - 2026-12-30
 
 ### Added

@@ -220,6 +220,29 @@ fn status_shows_both_directions_and_changes_nothing() {
 }
 
 #[test]
+fn status_shows_versions_and_new_changelog_sections() {
+    let s = Sandbox::new("changelog");
+    let remote = s.path("remote");
+    let release = |version: &str, changelog: &str| {
+        fs::write(remote.join("CHANGELOG.md"), changelog).unwrap();
+        s.commit(version);
+        s.git(&remote, &["tag", version]);
+    };
+    release("v1.0.0", "# Changelog\n\n## 1.0.0\n- old entry\n");
+    assert!(s.run(&["tool", &remote.display().to_string()], "").0);
+    release("v1.1.0", "# Changelog\n\n## 1.1.0\n- new entry\n\n## 1.0.0\n- old entry\n");
+
+    let (_, summary) = s.run(&["-s"], "");
+    assert!(summary.contains("Version: v1.0.0 -> v1.1.0") && !summary.contains("new entry"), "{summary}");
+    let (_, full) = s.run(&["-s", "tool"], "");
+    assert!(full.contains("    ## 1.1.0\n    - new entry\n") && !full.contains("old entry"), "{full}");
+
+    assert!(s.run(&["-u", "tool"], "").0);
+    s.commit("unlisted");
+    assert!(s.run(&["-s", "tool"], "").1.contains("No changelog entries"));
+}
+
+#[test]
 fn status_reports_unreachable_remote_and_missing_upstream() {
     let s = Sandbox::installed("offline");
     fs::rename(s.path("remote"), s.path("moved")).unwrap();
