@@ -1,0 +1,29 @@
+@[help.about]
+Automatiza a configuração, atualização e remoção de projetos Git
+
+@[help.remove]
+Apaga um projeto e o seu executável
+
+@[help.update]
+Obtém as últimas alterações de um projeto e volta a compilá-lo se o código mudou
+
+@[help.status]
+Mostra as diferenças entre o local e o remoto, de um projeto ou de todos
+
+@[help.list]
+Lista os projetos instalados
+
+@[help.reinstall]
+Apaga o projeto e volta a instalá-lo
+
+@[help.branch]
+Branch a instalar, ou para a qual mudar com --update
+
+@[help.no_build]
+Não executa o script de build
+
+@[help.repo_name]
+Nome do projeto e do seu comando
+
+@[help.github_url]
+URL do repositório Git

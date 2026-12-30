@@ -1,0 +1,32 @@
+@[status.no_projects_found]
+No projects found.
+
+@[warn.fetch_failed]
+Could not reach the remote: comparing with the last known state.
+
+@[warn.no_upstream]
+This branch does not follow a remote branch.
+
+@[status.up_to_date]
+Up to date.
+
+@[label.to_pull]
+Commits to pull: {count}
+
+@[label.to_push]
+Commits to push: {count}
+
+@[label.incoming_files]
+Files changed in the remote:
+
+@[status.more_commits]
+... and {count} more
+
+@[status.local_changes]
+Files with local changes: {count}
+
+@[warn.local_changes_unknown]
+Could not check for local changes.
+
+@[warn.build_outdated]
+The build is older than the code: run --update.

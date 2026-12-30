@@ -1,0 +1,29 @@
+@[help.about]
+Automates setup, update, and removal of Git projects
+
+@[help.remove]
+Delete a project and its executable
+
+@[help.update]
+Pull the latest changes of a project and rebuild it if its code changed
+
+@[help.status]
+Show the differences between local and remote, for one project or for all
+
+@[help.list]
+List the installed projects
+
+@[help.reinstall]
+Delete the project and install it again
+
+@[help.branch]
+Branch to install, or to switch to with --update
+
+@[help.no_build]
+Do not run the build script
+
+@[help.repo_name]
+Name of the project and of its command
+
+@[help.github_url]
+URL of the Git repository

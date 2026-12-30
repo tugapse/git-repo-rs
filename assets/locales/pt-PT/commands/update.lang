@@ -1,0 +1,32 @@
+@[status.checking_for_changes]
+A verificar alterações locais...
+
+@[status.stashing_changes]
+A guardar alterações locais...
+
+@[error.stash_failed]
+Não foi possível guardar as alterações locais. Nada foi atualizado.
+
+@[status.popping_stashed_changes]
+A restaurar as alterações guardadas...
+
+@[warn.changes_kept_in_stash]
+As alterações locais continuam no stash. Resolva os conflitos e execute 'git stash pop' na pasta do projeto.
+
+@[error.stash_pop_failed]
+O código foi atualizado, mas não foi possível restaurar as alterações locais. O build foi ignorado.
+
+@[status.switching_branch]
+A mudar para a branch '{branch}'...
+
+@[error.switch_failed]
+Não foi possível mudar para a branch '{branch}'.
+
+@[status.pulling_changes]
+A obter as últimas alterações...
+
+@[error.git_pull_failed]
+O git pull falhou.
+
+@[status.update_completed]
+Atualização concluída.

@@ -1,0 +1,11 @@
+@[status.building]
+Found {script}. Executing...
+
+@[error.build_script_failed]
+Build script failed.
+
+@[status.linking]
+Found {script}. Linking to binary folder...
+
+@[warn.no_run_script]
+No {script} found. Skipping executable creation.

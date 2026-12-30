@@ -1,0 +1,8 @@
+@[label.managed_projects]
+Managed Projects:
+
+@[status.no_projects_found]
+No projects found.
+
+@[status.total_projects_found]
+Total projects found: {count}
