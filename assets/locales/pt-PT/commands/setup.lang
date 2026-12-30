@@ -1,0 +1,20 @@
+@[status.reinstalling]
+A reinstalar '{name}'...
+
+@[question.reinstall_proceed]
+Isto vai apagar as alterações locais. Continuar? (yes):
+
+@[error.dir_creation_failed]
+Não foi possível criar '{path}': {error}
+
+@[warn.repo_already_exists]
+O repositório já existe. A clonagem foi ignorada.
+
+@[status.cloning_repo]
+A clonar '{url}'...
+
+@[error.clone_failed]
+Não foi possível clonar o repositório.
+
+@[status.setup_completed]
+Configuração do projeto concluída com sucesso!

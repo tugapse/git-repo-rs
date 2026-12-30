@@ -1,0 +1,8 @@
+@[error.invalid_name]
+Invalid project name: '{name}'. Use a name, not a path.
+
+@[error.project_dir_missing]
+Project directory does not exist.
+
+@[error.not_git_repository]
+Not a Git repository.

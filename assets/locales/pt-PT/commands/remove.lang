@@ -1,0 +1,20 @@
+@[error.not_installed]
+O projeto '{name}' não está instalado.
+
+@[warn.permanent_deletion]
+AVISO: isto vai apagar de vez '{path}' e o seu executável.
+
+@[question.are_you_sure]
+Tem a certeza? (escreva 'yes' para confirmar):
+
+@[status.removal_cancelled]
+Remoção cancelada.
+
+@[status.removal_completed]
+Remoção concluída.
+
+@[status.cleanup_starting]
+A limpar ficheiros para '{name}'...
+
+@[error.remove_dir_failed]
+Não foi possível remover a pasta do projeto: {error}

@@ -1,0 +1,8 @@
+@[label.managed_projects]
+Projetos geridos:
+
+@[status.no_projects_found]
+Nenhum projeto encontrado.
+
+@[status.total_projects_found]
+Total de projetos encontrados: {count}

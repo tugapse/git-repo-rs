@@ -1,0 +1,20 @@
+@[error.not_installed]
+Project '{name}' is not installed.
+
+@[warn.permanent_deletion]
+WARNING: This will permanently delete '{path}' and its executable.
+
+@[question.are_you_sure]
+Are you sure? (type 'yes' to confirm):
+
+@[status.removal_cancelled]
+Removal cancelled.
+
+@[status.removal_completed]
+Removal completed.
+
+@[status.cleanup_starting]
+Cleaning up files for '{name}'...
+
+@[error.remove_dir_failed]
+Failed to remove project directory: {error}
