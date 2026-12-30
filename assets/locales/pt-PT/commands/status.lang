@@ -16,9 +16,6 @@ Commits por obter: {count}
 @[label.to_push]
 Commits por enviar: {count}
 
-@[label.incoming_files]
-Ficheiros alterados no remoto:
-
 @[status.more_commits]
 ... e mais {count}
 
@@ -30,3 +27,9 @@ Não foi possível verificar as alterações locais.
 
 @[warn.build_outdated]
 O build é mais antigo do que o código: execute --update.
+
+@[label.version]
+Versão: {local} -> {remote}
+
+@[label.changelog]
+Changelog das novas versões:

@@ -3,12 +3,12 @@
 //! Fetches, but never touches the working tree nor the local branches.
 
 use crate::paths::Project;
-use crate::{git, i18n, scripts};
+use crate::{changelog, git, i18n, scripts};
 use std::path::Path;
 use std::thread;
 
-/// Commits listed per direction when showing every project.
-const SUMMARY_COMMITS: usize = 5;
+/// Commits listed per direction.
+const LISTED_COMMITS: usize = 5;
 
 #[allow(dead_code)]
 fn _t(key: &str) -> &'static str {
@@ -26,8 +26,10 @@ struct Difference {
     incoming: Vec<String>,
     /// Commits only in the local copy, newest first.
     outgoing: Vec<String>,
-    /// `git diff --stat` of what a pull would bring.
-    files: String,
+    /// Latest tag of the local copy and of the remote, when they differ.
+    versions: Option<(String, String)>,
+    /// Changelog sections of the releases the local copy does not have.
+    changelog: String,
 }
 
 struct Report {
@@ -40,7 +42,7 @@ struct Report {
     build_outdated: bool,
 }
 
-/// One project in full, or a summary of all of them.
+/// One project, with the changelog of its new versions, or a summary of all of them.
 pub fn run(name: Option<&str>) -> Result<(), String> {
     if let Some(name) = name {
         print_report(&inspect(&Project::installed(name)?), true);
@@ -84,11 +86,22 @@ fn compare(dir: &Path) -> Option<Difference> {
         upstream,
         incoming: commits("HEAD..@{upstream}")?,
         outgoing: commits("@{upstream}..HEAD")?,
-        files: git::read(dir, &["diff", "--no-color", "--stat", "HEAD...@{upstream}"]).unwrap_or_default(),
+        versions: git::latest_tag(dir, "HEAD")
+            .zip(git::latest_tag(dir, "@{upstream}"))
+            .filter(|(local, remote)| local != remote),
+        changelog: new_changelog(dir).unwrap_or_default(),
     })
 }
 
-fn print_report(report: &Report, full: bool) {
+fn new_changelog(dir: &Path) -> Option<String> {
+    let files = git::read(dir, &["ls-tree", "--name-only", "@{upstream}"])?;
+    let file = files.lines().find(|file| changelog::is_changelog(file))?;
+    let remote = git::read(dir, &["show", &format!("@{{upstream}}:{file}")])?;
+    let local = git::read(dir, &["show", &format!("HEAD:{file}")]);
+    Some(changelog::new_sections(local.as_deref(), &remote))
+}
+
+fn print_report(report: &Report, with_changelog: bool) {
     match &report.difference {
         Some(difference) => println!("{} ({} <- {})", report.name, report.branch, difference.upstream),
         None => println!("{} ({})", report.name, report.branch),
@@ -105,13 +118,16 @@ fn print_report(report: &Report, full: bool) {
             }
         }
         Some(d) => {
-            let limit = if full { usize::MAX } else { SUMMARY_COMMITS };
-            print_commits("label.to_pull", '<', &d.incoming, limit);
-            print_commits("label.to_push", '>', &d.outgoing, limit);
-            if full && !d.files.is_empty() {
-                println!("  {}", _t("label.incoming_files"));
-                d.files.lines().for_each(|line| println!("    {}", line.trim()));
+            if let Some((local, remote)) = &d.versions {
+                println!("  {}", _tf("label.version", &[("local", local.clone()), ("remote", remote.clone())]));
             }
+            if with_changelog && !d.incoming.is_empty() && !d.changelog.is_empty() {
+                println!("  {}", _tf("label.to_pull", &[("count", d.incoming.len().to_string())]));
+                print_changelog(&d.changelog);
+            } else {
+                print_commits("label.to_pull", '<', &d.incoming);
+            }
+            print_commits("label.to_push", '>', &d.outgoing);
         }
     }
     match report.edited_files {
@@ -124,15 +140,22 @@ fn print_report(report: &Report, full: bool) {
     }
 }
 
-fn print_commits(label: &str, marker: char, commits: &[String], limit: usize) {
+fn print_changelog(changelog: &str) {
+    println!("  {}", _t("label.changelog"));
+    for line in changelog.lines() {
+        println!("{}", format!("    {line}").trim_end());
+    }
+}
+
+fn print_commits(label: &str, marker: char, commits: &[String]) {
     if commits.is_empty() {
         return;
     }
     println!("  {}", _tf(label, &[("count", commits.len().to_string())]));
-    for commit in commits.iter().take(limit) {
+    for commit in commits.iter().take(LISTED_COMMITS) {
         println!("    {marker} {commit}");
     }
-    if commits.len() > limit {
-        println!("    {}", _tf("status.more_commits", &[("count", (commits.len() - limit).to_string())]));
+    if commits.len() > LISTED_COMMITS {
+        println!("    {}", _tf("status.more_commits", &[("count", (commits.len() - LISTED_COMMITS).to_string())]));
     }
 }

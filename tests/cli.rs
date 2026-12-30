@@ -215,8 +215,33 @@ fn status_shows_both_directions_and_changes_nothing() {
         assert!(summary.contains(text), "{text}: {summary}");
     }
     let (_, full) = s.run(&["--status", "tool"], "");
-    assert!(full.contains("remote-1") && full.contains("7 files changed"), "{full}");
+    assert_eq!(full, summary);
     assert_eq!(s.git(&tool, &["rev-parse", "HEAD"]), head);
+}
+
+#[test]
+fn status_shows_versions_and_new_changelog_sections() {
+    let s = Sandbox::new("changelog");
+    let remote = s.path("remote");
+    let release = |version: &str, changelog: &str| {
+        fs::write(remote.join("CHANGELOG.md"), changelog).unwrap();
+        s.commit(version);
+        s.git(&remote, &["tag", version]);
+    };
+    release("v1.0.0", "# Changelog\n\n## 1.0.0\n- old entry\n");
+    assert!(s.run(&["tool", &remote.display().to_string()], "").0);
+    release("v1.1.0", "# Changelog\n\n## 1.1.0\n- new entry\n\n## 1.0.0\n- old entry\n");
+
+    let (_, summary) = s.run(&["-s"], "");
+    assert!(summary.contains("Version: v1.0.0 -> v1.1.0") && !summary.contains("new entry"), "{summary}");
+    let (_, full) = s.run(&["-s", "tool"], "");
+    assert!(full.contains("    ## 1.1.0\n    - new entry\n") && !full.contains("old entry"), "{full}");
+    assert!(full.contains("Commits to pull: 1") && !full.contains("< "), "{full}");
+
+    assert!(s.run(&["-u", "tool"], "").0);
+    s.commit("unlisted");
+    let (_, text) = s.run(&["-s", "tool"], "");
+    assert!(text.contains("unlisted") && !text.contains("Changelog"), "{text}");
 }
 
 #[test]

@@ -31,6 +31,11 @@ pub fn clone(url: &str, dir: &Path, branch: Option<&str>) -> bool {
     command.status().is_ok_and(|status| status.success())
 }
 
+/// The latest tag that `revision` contains.
+pub fn latest_tag(dir: &Path, revision: &str) -> Option<String> {
+    read(dir, &["describe", "--tags", "--abbrev=0", revision])
+}
+
 pub fn head(dir: &Path) -> Option<String> {
     read(dir, &["rev-parse", "HEAD"])
 }
