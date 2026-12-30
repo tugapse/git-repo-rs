@@ -1,0 +1,65 @@
+@[warn.existing_conflicts]
+Foram encontrados conflitos de merge por resolver no repositório antes da atualização.
+
+@[warn.pull_conflicts]
+Ocorreram conflitos de merge ao obter as alterações remotas.
+
+@[warn.stash_pop_conflicts]
+Ocorreram conflitos de merge ao restaurar as alterações locais do stash.
+
+@[label.conflicted_files]
+Ficheiros em conflito:
+
+@[title.choose_action]
+Como pretende resolver o conflito?
+
+@[option.accept_remote]
+Aceitar versão remota (descartar alterações locais nos ficheiros em conflito)
+
+@[option.keep_local]
+Manter versão local (descartar alterações remotas nos ficheiros em conflito)
+
+@[option.reset_to_remote]
+Repor para o remoto (descartar todas as alterações locais e sincronizar)
+
+@[option.abort]
+Abortar operação e desfazer o merge/stash em conflito
+
+@[option.resolve_manually]
+Deixar os conflitos e resolver manualmente
+
+@[question.select_option]
+Escolha uma opção [1-5]:
+
+@[warn.invalid_option]
+Opção inválida. Escreva um número entre 1 e 5.
+
+@[status.applying_remote]
+A aplicar a versão remota nos ficheiros em conflito...
+
+@[status.keeping_local]
+A manter a versão local nos ficheiros em conflito...
+
+@[status.resetting_to_remote]
+A repor o repositório para coincidir com a branch remota...
+
+@[status.aborting]
+A abortar a operação em conflito...
+
+@[status.aborted]
+Operação em conflito abortada.
+
+@[status.stash_kept]
+As alterações locais continuam guardadas no git stash.
+
+@[status.manual_resolution_hint]
+Resolva os conflitos manualmente em '{path}' e volte a executar a atualização.
+
+@[warn.resolution_failed]
+Não foi possível resolver os conflitos automaticamente.
+
+@[warn.reset_failed]
+Não foi possível repor o repositório para a branch remota.
+
+@[warn.abort_failed]
+Não foi possível abortar a operação em conflito.

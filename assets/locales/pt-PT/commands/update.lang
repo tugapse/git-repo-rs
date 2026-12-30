@@ -30,3 +30,15 @@ O git pull falhou.
 
 @[status.update_completed]
 Atualização concluída.
+
+@[status.forcing_update]
+A forçar atualização: a repor o repositório para coincidir com a branch remota...
+
+@[error.force_update_failed]
+Não foi possível forçar a atualização a partir da branch remota.
+
+@[status.update_aborted]
+Atualização abortada.
+
+@[error.conflict_unresolved]
+A atualização foi interrompida porque existem conflitos de merge por resolver.

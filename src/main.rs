@@ -1,6 +1,7 @@
 mod changelog;
 mod cli;
 mod commands;
+mod conflict;
 mod git;
 mod i18n;
 mod output;
@@ -24,7 +25,7 @@ fn run(cli: Cli) -> Result<(), String> {
     if let Some(name) = cli.remove {
         commands::remove::run(&name)
     } else if let Some(name) = cli.update {
-        commands::update::run(&name, cli.branch.as_deref(), !cli.no_build)
+        commands::update::run(&name, cli.branch.as_deref(), !cli.no_build, cli.force)
     } else if let Some(name) = cli.status {
         commands::status::run(name.as_deref())
     } else if cli.list {

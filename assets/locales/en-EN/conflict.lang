@@ -1,0 +1,65 @@
+@[warn.existing_conflicts]
+Unresolved merge conflicts were found in the repository before updating.
+
+@[warn.pull_conflicts]
+Merge conflicts occurred while pulling remote changes.
+
+@[warn.stash_pop_conflicts]
+Merge conflicts occurred while restoring stashed local changes.
+
+@[label.conflicted_files]
+Conflicted files:
+
+@[title.choose_action]
+How would you like to resolve the conflict?
+
+@[option.accept_remote]
+Accept remote version (discard local changes in conflicted files)
+
+@[option.keep_local]
+Keep local version (discard remote changes in conflicted files)
+
+@[option.reset_to_remote]
+Reset to remote (discard all local changes and sync cleanly)
+
+@[option.abort]
+Abort operation and undo the conflicting merge/stash
+
+@[option.resolve_manually]
+Leave conflicts and resolve manually
+
+@[question.select_option]
+Choose an option [1-5]:
+
+@[warn.invalid_option]
+Invalid option. Please enter a number between 1 and 5.
+
+@[status.applying_remote]
+Applying remote version to conflicted files...
+
+@[status.keeping_local]
+Keeping local version for conflicted files...
+
+@[status.resetting_to_remote]
+Resetting repository to match the remote branch...
+
+@[status.aborting]
+Aborting conflicting operation...
+
+@[status.aborted]
+Conflicting operation aborted.
+
+@[status.stash_kept]
+Your local changes remain saved in git stash.
+
+@[status.manual_resolution_hint]
+Resolve the conflicts manually in '{path}' and run the update again.
+
+@[warn.resolution_failed]
+Failed to resolve conflicts automatically.
+
+@[warn.reset_failed]
+Failed to reset repository to remote branch.
+
+@[warn.abort_failed]
+Failed to abort the conflicting operation.
