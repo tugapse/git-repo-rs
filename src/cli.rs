@@ -37,6 +37,9 @@ pub struct Cli {
     #[arg(long, help = _t("help.no_build"))]
     pub no_build: bool,
 
+    #[arg(short, long, help = _t("help.force"))]
+    pub force: bool,
+
     #[arg(help = _t("help.repo_name"))]
     pub repo_name: Option<String>,
 

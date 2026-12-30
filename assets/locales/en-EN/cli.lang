@@ -22,6 +22,9 @@ Branch to install, or to switch to with --update
 @[help.no_build]
 Do not run the build script
 
+@[help.force]
+Force update by discarding local changes and resetting to the remote branch
+
 @[help.repo_name]
 Name of the project and of its command
 

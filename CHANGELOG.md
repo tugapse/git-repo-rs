@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.21.0 - 2026-12-30
+
+### Added
+- `--update` now detects existing, pull, and stash-pop merge conflicts and prompts with resolution options (accept remote, keep local, reset to remote, abort, or resolve manually).
+- `--force` (`-f`): forces `--update` to discard local changes and reset cleanly to the remote branch without prompting.
+
 ## 1.20.0 - 2026-12-30
 
 ### Added
