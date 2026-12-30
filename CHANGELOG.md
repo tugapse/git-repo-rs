@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.20.0 - 2026-12-30
 
 ### Added
 - `--status` shows the local and remote versions and, for one project, the changelog of the new versions instead of the commits to pull.
