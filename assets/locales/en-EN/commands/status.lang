@@ -16,9 +16,6 @@ Commits to pull: {count}
 @[label.to_push]
 Commits to push: {count}
 
-@[label.incoming_files]
-Files changed in the remote:
-
 @[status.more_commits]
 ... and {count} more
 
@@ -36,6 +33,3 @@ Version: {local} -> {remote}
 
 @[label.changelog]
 Changelog of the new versions:
-
-@[status.no_changelog_entries]
-No changelog entries for these commits.

@@ -16,9 +16,6 @@ Commits por obter: {count}
 @[label.to_push]
 Commits por enviar: {count}
 
-@[label.incoming_files]
-Ficheiros alterados no remoto:
-
 @[status.more_commits]
 ... e mais {count}
 
@@ -36,6 +33,3 @@ Versão: {local} -> {remote}
 
 @[label.changelog]
 Changelog das novas versões:
-
-@[status.no_changelog_entries]
-Sem entradas no changelog para estes commits.
