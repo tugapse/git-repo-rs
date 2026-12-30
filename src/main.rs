@@ -1,3 +1,4 @@
+mod changelog;
 mod cli;
 mod commands;
 mod git;

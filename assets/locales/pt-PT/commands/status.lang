@@ -30,3 +30,12 @@ Não foi possível verificar as alterações locais.
 
 @[warn.build_outdated]
 O build é mais antigo do que o código: execute --update.
+
+@[label.version]
+Versão: {local} -> {remote}
+
+@[label.changelog]
+Changelog das novas versões:
+
+@[status.no_changelog_entries]
+Sem entradas no changelog para estes commits.

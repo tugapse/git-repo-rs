@@ -63,10 +63,10 @@ To see what differs between the installed copies and their remotes:
 
 ```sh
 git-repo --status                # summary of every tool
-git-repo --status <local_name>   # every commit and changed file of one tool
+git-repo --status <local_name>   # every commit, changed file and new changelog entry of one tool
 ```
 
-It shows the commits to pull and to push, how many files have local changes, and whether the last recorded build is older than the code. It only fetches: the installed files and local branches are not changed.
+It shows the local and remote versions (the latest Git tags), the commits to pull and to push, how many files have local changes, and whether the last recorded build is older than the code. For one tool, it also shows the sections of the remote changelog (`CHANGELOG.md`, `CHANGES.md` or `HISTORY.md`, with one heading per version) that the local one does not have. It only fetches: the installed files and local branches are not changed.
 
 ### Updating a Tool
 

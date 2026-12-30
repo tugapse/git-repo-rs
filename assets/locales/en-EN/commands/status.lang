@@ -30,3 +30,12 @@ Could not check for local changes.
 
 @[warn.build_outdated]
 The build is older than the code: run --update.
+
+@[label.version]
+Version: {local} -> {remote}
+
+@[label.changelog]
+Changelog of the new versions:
+
+@[status.no_changelog_entries]
+No changelog entries for these commits.
