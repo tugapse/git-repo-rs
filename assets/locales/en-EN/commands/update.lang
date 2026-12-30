@@ -1,0 +1,32 @@
+@[status.checking_for_changes]
+Checking for local changes...
+
+@[status.stashing_changes]
+Stashing local changes...
+
+@[error.stash_failed]
+Failed to stash local changes. Nothing was updated.
+
+@[status.popping_stashed_changes]
+Popping stashed changes...
+
+@[warn.changes_kept_in_stash]
+Your local changes are still in the stash. Resolve the conflicts and run 'git stash pop' in the project folder.
+
+@[error.stash_pop_failed]
+The code was updated, but the local changes could not be restored. The build was skipped.
+
+@[status.switching_branch]
+Switching to branch '{branch}'...
+
+@[error.switch_failed]
+Failed to switch to branch '{branch}'.
+
+@[status.pulling_changes]
+Pulling latest changes...
+
+@[error.git_pull_failed]
+Git pull failed.
+
+@[status.update_completed]
+Update completed.

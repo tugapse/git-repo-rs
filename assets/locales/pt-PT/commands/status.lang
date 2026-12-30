@@ -1,0 +1,32 @@
+@[status.no_projects_found]
+Nenhum projeto encontrado.
+
+@[warn.fetch_failed]
+Não foi possível contactar o remoto: comparação feita com o último estado conhecido.
+
+@[warn.no_upstream]
+Esta branch não segue nenhuma branch remota.
+
+@[status.up_to_date]
+Atualizado.
+
+@[label.to_pull]
+Commits por obter: {count}
+
+@[label.to_push]
+Commits por enviar: {count}
+
+@[label.incoming_files]
+Ficheiros alterados no remoto:
+
+@[status.more_commits]
+... e mais {count}
+
+@[status.local_changes]
+Ficheiros com alterações locais: {count}
+
+@[warn.local_changes_unknown]
+Não foi possível verificar as alterações locais.
+
+@[warn.build_outdated]
+O build é mais antigo do que o código: execute --update.

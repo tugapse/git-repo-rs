@@ -1,0 +1,8 @@
+@[error.invalid_name]
+Nome de projeto inválido: '{name}'. Use um nome, não um caminho.
+
+@[error.project_dir_missing]
+A pasta do projeto não existe.
+
+@[error.not_git_repository]
+Não é um repositório Git.

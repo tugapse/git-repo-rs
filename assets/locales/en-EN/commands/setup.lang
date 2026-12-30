@@ -1,0 +1,20 @@
+@[status.reinstalling]
+Reinstalling '{name}'...
+
+@[question.reinstall_proceed]
+This will delete local changes. Proceed? (yes):
+
+@[error.dir_creation_failed]
+Failed to create '{path}': {error}
+
+@[warn.repo_already_exists]
+Repository already exists. Skipping clone.
+
+@[status.cloning_repo]
+Cloning '{url}'...
+
+@[error.clone_failed]
+Failed to clone repository.
+
+@[status.setup_completed]
+Project setup completed successfully!

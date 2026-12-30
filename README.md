@@ -57,6 +57,17 @@ To see all the tools currently managed by `git-repo`:
 git-repo --list
 ```
 
+### Comparing with the Remote
+
+To see what differs between the installed copies and their remotes:
+
+```sh
+git-repo --status                # summary of every tool
+git-repo --status <local_name>   # every commit and changed file of one tool
+```
+
+It shows the commits to pull and to push, how many files have local changes, and whether the last recorded build is older than the code. It only fetches: the installed files and local branches are not changed.
+
 ### Updating a Tool
 
 To pull the latest changes for a specific tool:
@@ -65,7 +76,12 @@ To pull the latest changes for a specific tool:
 git-repo --update <local_name>
 ```
 
-This will `git pull` the latest changes in the tool's repository. If you have local modifications, it will attempt to stash them before pulling and pop them afterward.
+This will `git pull` the latest changes and run the build script again if the code changed since the last recorded build. Local modifications, including new files, are stashed before pulling and restored afterward, even if the pull fails.
+
+-   `--branch <branch>`: switch to another branch before pulling.
+-   `--no-build`: do not run the build script (also accepted when installing).
+
+The build script inherits your environment, so set any variables it needs when updating too.
 
 ### Removing a Tool
 
@@ -75,7 +91,7 @@ To completely remove a tool, including its cloned repository and the executable 
 git-repo --remove <local_name>
 ```
 
-You will be prompted for confirmation before deletion.
+You will be prompted for confirmation before deletion. Only the name of an installed tool is accepted, never a path.
 
 ### Reinstalling a Tool
 

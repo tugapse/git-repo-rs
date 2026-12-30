@@ -1,0 +1,11 @@
+@[status.building]
+Encontrado {script}. A executar...
+
+@[error.build_script_failed]
+O script de build falhou.
+
+@[status.linking]
+Encontrado {script}. A ligar à pasta de binários...
+
+@[warn.no_run_script]
+Nenhum {script} encontrado. A criação do executável foi ignorada.
