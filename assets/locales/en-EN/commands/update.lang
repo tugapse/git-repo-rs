@@ -30,3 +30,15 @@ Git pull failed.
 
 @[status.update_completed]
 Update completed.
+
+@[status.forcing_update]
+Forcing update: resetting repository to match the remote branch...
+
+@[error.force_update_failed]
+Failed to force update from the remote branch.
+
+@[status.update_aborted]
+Update aborted.
+
+@[error.conflict_unresolved]
+Update stopped because merge conflicts remain unresolved.

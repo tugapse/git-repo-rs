@@ -180,6 +180,35 @@ fn conflicting_changes_stay_in_the_stash() {
 }
 
 #[test]
+fn conflict_menu_can_reset_to_remote_and_rebuild() {
+    let s = Sandbox::installed("conflict-reset");
+    let tool = s.path("tools/tool");
+    fs::write(tool.join("first"), "mine").unwrap();
+    fs::write(s.path("remote/first"), "theirs").unwrap();
+    s.commit("second");
+    let (ok, text) = s.run(&["-u", "tool"], "3\n");
+    assert!(ok, "{text}");
+    assert_eq!(fs::read_to_string(tool.join("first")).unwrap(), "theirs");
+    assert_eq!(s.builds(), 2);
+}
+
+#[test]
+fn force_update_recovers_from_existing_conflicts_without_prompt() {
+    let s = Sandbox::installed("force-conflict");
+    let tool = s.path("tools/tool");
+    fs::write(tool.join("first"), "mine").unwrap();
+    fs::write(s.path("remote/first"), "theirs").unwrap();
+    s.commit("second");
+    // First update with EOF leaves conflicts unresolved in the repo.
+    assert!(!s.run(&["-u", "tool"], "").0);
+    // Second update with --force resets cleanly to remote and rebuilds.
+    let (ok, text) = s.run(&["-u", "tool", "--force"], "");
+    assert!(ok, "{text}");
+    assert_eq!(fs::read_to_string(tool.join("first")).unwrap(), "theirs");
+    assert_eq!(s.builds(), 2);
+}
+
+#[test]
 fn remove_refuses_paths_and_unknown_projects() {
     let s = Sandbox::installed("remove");
     fs::create_dir_all(s.path("precious")).unwrap();
